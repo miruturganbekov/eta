@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ff6b9d">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SafetyKids">
+    <link rel="manifest" href="js/manifest.json">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%23ff6b9d' width='192' height='192'/><text x='50%' y='50%' font-size='80' text-anchor='middle' dominant-baseline='middle'>🛡️</text></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%23ff6b9d' width='192' height='192'/><text x='50%' y='50%' font-size='80' text-anchor='middle' dominant-baseline='middle'>🛡️</text></svg>">
+    <title>Мой Прогресс - Интернет Безопасность</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('service-worker.js');
+        }
+    </script>
+</head>
+<body>
+
+<header>
+    <nav>
+        <a href="index.html">Главная</a>
+        <a href="quiz.html">Викторина</a>
+        <a href="password.html">Пароли</a>
+        <a href="tips.html">Советы</a>
+        <a href="threats.html">Опасности</a>
+        <a href="game.html">Игра</a>
+        <a href="dashboard.html">Мой прогресс</a>
+        <a href="share.html">📱 Поделиться</a>
+    </nav>
+    <div style="position: relative;">
+        <button id="themeBtn" onclick="toggleThemeMenu()">🎨 <span>Тема</span></button>
+        <div id="themeMenu" style="display: none;">
+            <div style="padding: 12px 22px; font-weight: bold; color: #999; font-size: 14px; border-bottom: 2px solid #e8e8e8; text-transform: uppercase;">Выбери тему:</div>
+            <button class="theme-option" data-theme="light" onclick="setTheme('light')">☀️ <span>Светлая тема</span></button>
+            <button class="theme-option" data-theme="dark" onclick="setTheme('dark')">🌙 <span>Тёмная тема</span></button>
+            <button class="theme-option" data-theme="hacker" onclick="setTheme('hacker')">💻 <span>Хакерская тема</span></button>
+            <button class="theme-option" data-theme="fun" onclick="setTheme('fun')">🎉 <span>Весёлая тема</span></button>
+        </div>
+    </div>
+</header>
+
+<div class="container">
+    <h1>📊 Мой Прогресс - Интернет Безопасность</h1>
+    <p style="text-align: center; color: #666; margin-bottom: 20px;">Вот твои результаты викторин! Продолжай учиться и улучшай свои знания о безопасности в интернете.</p>
+    <canvas id="chart"></canvas>
+</div>
+
+<script>
+let results = JSON.parse(localStorage.getItem("results")) || [0];
+
+new Chart(document.getElementById("chart"), {
+    type: 'bar',
+    data: {
+        labels: results.map((_, i) => "Попытка " + (i+1)),
+        datasets: [{
+            label: "Баллы (макс. 6)",
+            data: results,
+            backgroundColor: '#6c63ff',
+            borderColor: '#5a4fb8',
+            borderWidth: 2
+        }]
+    },
+    options: {
+        scales: {
+            y: {
+                beginAtZero: true,
+                max: 6
+            }
+        }
+    }
+});
+</script>
+
+</body>
+</html>

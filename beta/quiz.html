@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ff6b9d">
+    <meta name="description" content="Викторина по интернет безопасности">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SafetyKids">
+    <link rel="manifest" href="js/manifest.json">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%23ff6b9d' width='192' height='192'/><text x='50%' y='50%' font-size='80' text-anchor='middle' dominant-baseline='middle'>🛡️</text></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%23ff6b9d' width='192' height='192'/><text x='50%' y='50%' font-size='80' text-anchor='middle' dominant-baseline='middle'>🛡️</text></svg>">
+    <title>Викторина - Интернет Безопасность</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="js/app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('service-worker.js');
+        }
+    </script>
+</head>
+<body>
+
+<header>
+    <nav>
+        <a href="index.html">Главная</a>
+        <a href="quiz.html">Викторина</a>
+        <a href="password.html">Пароли</a>
+        <a href="tips.html">Советы</a>
+        <a href="threats.html">Опасности</a>
+        <a href="game.html">Игра</a>
+        <a href="dashboard.html">Мой прогресс</a>
+        <a href="share.html">📱 Поделиться</a>
+    </nav>
+    <div style="position: relative;">
+        <button id="themeBtn" onclick="toggleThemeMenu()">🎨 <span>Тема</span></button>
+        <div id="themeMenu" style="display: none;">
+            <div style="padding: 12px 22px; font-weight: bold; color: #999; font-size: 14px; border-bottom: 2px solid #e8e8e8; text-transform: uppercase;">Выбери тему:</div>
+            <button class="theme-option" data-theme="light" onclick="setTheme('light')">☀️ <span>Светлая тема</span></button>
+            <button class="theme-option" data-theme="dark" onclick="setTheme('dark')">🌙 <span>Тёмная тема</span></button>
+            <button class="theme-option" data-theme="hacker" onclick="setTheme('hacker')">💻 <span>Хакерская тема</span></button>
+            <button class="theme-option" data-theme="fun" onclick="setTheme('fun')">🎉 <span>Весёлая тема</span></button>
+        </div>
+    </div>
+</header>
+
+<div class="container">
+    <h1>🎓 Викторина: Интернет Безопасность</h1>
+    
+    <div class="card">
+        <h2>❓ Вопрос 1: Что ты должен(а) делать, если незнакомец просит у тебя личную информацию?</h2>
+        <label><input type="radio" name="q1" value="1"> Никогда не делиться и рассказать взрослому</label><br>
+        <label><input type="radio" name="q1" value="0"> Поделиться, если кажется, что он хороший</label><br>
+        <label><input type="radio" name="q1" value="0"> Ответить частично</label><br>
+    </div>
+    
+    <div class="card">
+        <h2>❓ Вопрос 2: Что такое надёжный пароль?</h2>
+        <label><input type="radio" name="q2" value="1"> Содержит заглавные буквы, цифры и символы</label><br>
+        <label><input type="radio" name="q2" value="0"> Твоё имя или дата рождения</label><br>
+        <label><input type="radio" name="q2" value="0"> Серия цифр подряд (123456)</label><br>
+    </div>
+    
+    <div class="card">
+        <h2>❓ Вопрос 3: Как защитить свой аккаунт в социальной сети?</h2>
+        <label><input type="radio" name="q3" value="1"> Использовать сильный пароль и не делиться им</label><br>
+        <label><input type="radio" name="q3" value="0"> Дать пароль своему лучшему другу</label><br>
+        <label><input type="radio" name="q3" value="0"> Использовать простой пароль для удобства</label><br>
+    </div>
+
+    <div class="card">
+        <h2>❓ Вопрос 4: Что такое фишинг?</h2>
+        <label><input type="radio" name="q4" value="1"> Поддельный сайт или сообщение для кражи данных</label><br>
+        <label><input type="radio" name="q4" value="0"> Рыбалка в интернете</label><br>
+        <label><input type="radio" name="q4" value="0"> Вид компьютерной игры</label><br>
+    </div>
+
+    <div class="card">
+        <h2>❓ Вопрос 5: Что делать, если кто-то в интернете издевается над тобой?</h2>
+        <label><input type="radio" name="q5" value="1"> Заблокировать и рассказать взрослому</label><br>
+        <label><input type="radio" name="q5" value="0"> Ответить тем же людям</label><br>
+        <label><input type="radio" name="q5" value="0"> Игнорировать и надеяться, что пройдёт</label><br>
+    </div>
+
+    <div class="card">
+        <h2>❓ Вопрос 6: Какую информацию НЕ нужно делить в интернете?</h2>
+        <label><input type="radio" name="q6" value="1"> Адрес, номер телефона и школу</label><br>
+        <label><input type="radio" name="q6" value="0"> Своё имя и возраст</label><br>
+        <label><input type="radio" name="q6" value="0"> Свои увлечения и хобби</label><br>
+    </div>
+    
+    <button onclick="submitQuiz()" style="width: 100%; padding: 15px; font-size: 18px; margin-top: 20px; background: #6c63ff; color: white; border: none; border-radius: 8px; cursor: pointer;">Проверить ответы</button>
+</div>
+
+<script>
+function submitQuiz() {
+    let score = 0;
+    const q1 = document.querySelector('input[name="q1"]:checked');
+    const q2 = document.querySelector('input[name="q2"]:checked');
+    const q3 = document.querySelector('input[name="q3"]:checked');
+    const q4 = document.querySelector('input[name="q4"]:checked');
+    const q5 = document.querySelector('input[name="q5"]:checked');
+    const q6 = document.querySelector('input[name="q6"]:checked');
+    
+    if(!q1 || !q2 || !q3 || !q4 || !q5 || !q6) {
+        alert('Пожалуйста, ответь на все вопросы!');
+        return;
+    }
+    
+    if(q1) score += parseInt(q1.value);
+    if(q2) score += parseInt(q2.value);
+    if(q3) score += parseInt(q3.value);
+    if(q4) score += parseInt(q4.value);
+    if(q5) score += parseInt(q5.value);
+    if(q6) score += parseInt(q6.value);
+    
+    saveResult(score);
+    let message = '';
+    if(score === 6) {
+        message = '🏆 Супер! Ты набрал(а) идеальный результат: ' + score + ' из 6 баллов! Ты король безопасности! 👑';
+    } else if(score >= 4) {
+        message = '🎉 Отличная работа! Ты получил: ' + score + ' из 6 баллов!';
+    } else if(score >= 2) {
+        message = '👍 Хорошо! Ты получил: ' + score + ' из 6 баллов. Ещё немного учись!';
+    } else {
+        message = '📚 Нужно повторить материал! Ты получил: ' + score + ' из 6 баллов. Посещай страницу Советы и Опасности!';
+    }
+    
+    alert(message);
+    window.location.href = 'dashboard.html';
+}
+</script>
+
+</body>
+</html>

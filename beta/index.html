@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ff6b9d">
+    <meta name="description" content="Интерактивное приложение для обучения детей интернет безопасности">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SafetyKids">
+    <link rel="manifest" href="js/manifest.json">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%23ff6b9d' width='192' height='192'/><text x='50%' y='50%' font-size='80' text-anchor='middle' dominant-baseline='middle'>🛡️</text></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%23ff6b9d' width='192' height='192'/><text x='50%' y='50%' font-size='80' text-anchor='middle' dominant-baseline='middle'>🛡️</text></svg>">
+    <title>Интернет Безопасность для Детей</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="js/app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('service-worker.js');
+        }
+    </script>
+</head>
+<body>
+
+<header>
+    <nav>
+        <a href="index.html">Главная</a>
+        <a href="quiz.html">Викторина</a>
+        <a href="password.html">Пароли</a>
+        <a href="tips.html">Советы</a>
+        <a href="threats.html">Опасности</a>
+        <a href="game.html">Игра</a>
+        <a href="dashboard.html">Мой прогресс</a>
+        <a href="share.html">📱 Поделиться</a>
+    </nav>
+    <div style="position: relative;">
+        <button id="themeBtn" onclick="toggleThemeMenu()">🎨 <span>Тема</span></button>
+        <div id="themeMenu" style="display: none;">
+            <div style="padding: 12px 22px; font-weight: bold; color: #999; font-size: 14px; border-bottom: 2px solid #e8e8e8; text-transform: uppercase;">Выбери тему:</div>
+            <button class="theme-option" data-theme="light" onclick="setTheme('light')">☀️ <span>Светлая тема</span></button>
+            <button class="theme-option" data-theme="dark" onclick="setTheme('dark')">🌙 <span>Тёмная тема</span></button>
+            <button class="theme-option" data-theme="hacker" onclick="setTheme('hacker')">💻 <span>Хакерская тема</span></button>
+            <button class="theme-option" data-theme="fun" onclick="setTheme('fun')">🎉 <span>Весёлая тема</span></button>
+        </div>
+    </div>
+</header>
+
+<div class="container">
+<div class="container">
+    <!-- Hero Section -->
+    <div style="background: linear-gradient(135deg, #ff6b9d 0%, #ff8fab 50%, #ffd93d 100%); padding: 4rem 2rem; border-radius: 30px; margin-bottom: 3rem; text-align: center; position: relative; overflow: hidden; box-shadow: 0 15px 40px rgba(255, 107, 157, 0.3);">
+        <div style="position: absolute; top: -50px; right: -50px; font-size: 200px; opacity: 0.1;">🛡️</div>
+        <div style="position: absolute; bottom: -30px; left: 10%; font-size: 150px; opacity: 0.1; animation: float 3s ease-in-out infinite;">🔐</div>
+        
+        <h1 style="font-size: 3rem; margin: 0 0 1rem 0; color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.2);">🛡️ SafetyKids</h1>
+        <p style="font-size: 1.3rem; margin: 0; color: white; text-shadow: 1px 1px 2px rgba(0,0,0,0.1);">Будь защищён в интернете! 🌐</p>
+        
+        <div style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+            <button onclick="location.href='game.html'" style="padding: 12px 28px; background: white; color: #ff6b9d; border: none; border-radius: 25px; font-weight: bold; font-size: 16px; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.15); transition: all 0.3s; border: 2px solid white;">
+                ⚡ Играй сейчас
+            </button>
+            <button onclick="location.href='quiz.html'" style="padding: 12px 28px; background: rgba(255,255,255,0.3); color: white; border: 2px solid white; border-radius: 25px; font-weight: bold; font-size: 16px; cursor: pointer; transition: all 0.3s;">
+                📚 Тест знаний
+            </button>
+        </div>
+    </div>
+
+    <!-- Stats Section -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 3rem;">
+        <div style="background: var(--card); padding: 1.5rem; border-radius: 15px; text-align: center; border-left: 4px solid #ff6b9d; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">📖</div>
+            <div style="font-size: 1.8rem; font-weight: bold; color: var(--primary);">7</div>
+            <div style="font-size: 0.9rem; color: var(--text); opacity: 0.8;">Страниц контента</div>
+        </div>
+        <div style="background: var(--card); padding: 1.5rem; border-radius: 15px; text-align: center; border-left: 4px solid #4ecdc4; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🎮</div>
+            <div style="font-size: 1.8rem; font-weight: bold; color: #4ecdc4;">2</div>
+            <div style="font-size: 0.9rem; color: var(--text); opacity: 0.8;">Интерактивных игр</div>
+        </div>
+        <div style="background: var(--card); padding: 1.5rem; border-radius: 15px; text-align: center; border-left: 4px solid #ffd93d; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🌍</div>
+            <div style="font-size: 1.8rem; font-weight: bold; color: #ffd93d;">∞</div>
+            <div style="font-size: 0.9rem; color: var(--text); opacity: 0.8;">Офлайн доступ</div>
+        </div>
+    </div>
+
+    <!-- Tip of the Day -->
+    <div style="background: linear-gradient(135deg, #ffd93d 0%, #ff8fab 100%); padding: 2rem; border-radius: 20px; margin-bottom: 3rem; position: relative; box-shadow: 0 10px 30px rgba(255, 217, 61, 0.2);">
+        <div style="display: flex; align-items: flex-start; gap: 1.5rem;">
+            <div style="font-size: 2.5rem; flex-shrink: 0;">💡</div>
+            <div>
+                <h3 style="margin: 0 0 0.5rem 0; color: white; font-size: 1.3rem;">Совет дня 🌟</h3>
+                <p id="tipOfDay" style="margin: 0; color: white; font-size: 1rem; line-height: 1.5;"></p>
+                <button onclick="showNextTip()" style="margin-top: 1rem; padding: 8px 20px; background: white; color: #ff6b9d; border: none; border-radius: 15px; cursor: pointer; font-weight: bold; transition: all 0.3s;">→ Следующий совет</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Grid -->
+    <h2 style="text-align: center; margin: 2rem 0 1.5rem 0; font-size: 2rem;">⭐ Основные функции</h2>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; margin-bottom: 3rem;">
+        <!-- Card 1 -->
+        <a href="quiz.html" style="text-decoration: none; cursor: pointer;">
+            <div class="feature-card" style="display: flex; flex-direction: column; height: 100%; background: var(--card); padding: 1.5rem; border-radius: 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.08); transition: all 0.3s; border: 2px solid transparent; position: relative; overflow: hidden;">
+                <div style="font-size: 3.5rem; margin-bottom: 1rem; text-align: center;">📚</div>
+                <h3 style="margin: 0 0 0.8rem 0; color: var(--primary); font-size: 1.3rem;">Викторина</h3>
+                <p style="margin: 0; color: var(--text); opacity: 0.8; font-size: 0.95rem; flex-grow: 1; line-height: 1.5;">Ответь на 6 вопросов и проверь свои знания о безопасности!</p>
+                <div style="margin-top: 1rem; padding-top: 1rem; border-top: 2px solid var(--primary); text-align: center; color: var(--primary); font-weight: bold;">Начать →</div>
+            </div>
+        </a>
+        
+        <!-- Card 2 -->
+        <a href="password.html" style="text-decoration: none; cursor: pointer;">
+            <div class="feature-card" style="display: flex; flex-direction: column; height: 100%; background: var(--card); padding: 1.5rem; border-radius: 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.08); transition: all 0.3s; border: 2px solid transparent; position: relative; overflow: hidden;">
+                <div style="font-size: 3.5rem; margin-bottom: 1rem; text-align: center;">🔐</div>
+                <h3 style="margin: 0 0 0.8rem 0; color: #4ecdc4; font-size: 1.3rem;">Пароли</h3>
+                <p style="margin: 0; color: var(--text); opacity: 0.8; font-size: 0.95rem; flex-grow: 1; line-height: 1.5;">Генератор надежных паролей и проверка их прочности</p>
+                <div style="margin-top: 1rem; padding-top: 1rem; border-top: 2px solid #4ecdc4; text-align: center; color: #4ecdc4; font-weight: bold;">Открыть →</div>
+            </div>
+        </a>
+        
+        <!-- Card 3 -->
+        <a href="tips.html" style="text-decoration: none; cursor: pointer;">
+            <div class="feature-card" style="display: flex; flex-direction: column; height: 100%; background: var(--card); padding: 1.5rem; border-radius: 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.08); transition: all 0.3s; border: 2px solid transparent; position: relative; overflow: hidden;">
+                <div style="font-size: 3.5rem; margin-bottom: 1rem; text-align: center;">💡</div>
+                <h3 style="margin: 0 0 0.8rem 0; color: #ff6b9d; font-size: 1.3rem;">Советы</h3>
+                <p style="margin: 0; color: var(--text); opacity: 0.8; font-size: 0.95rem; flex-grow: 1; line-height: 1.5;">5 разделов полезных советов для безопасного поведения</p>
+                <div style="margin-top: 1rem; padding-top: 1rem; border-top: 2px solid #ff6b9d; text-align: center; color: #ff6b9d; font-weight: bold;">Узнать →</div>
+            </div>
+        </a>
+        
+        <!-- Card 4 -->
+        <a href="threats.html" style="text-decoration: none; cursor: pointer;">
+            <div class="feature-card" style="display: flex; flex-direction: column; height: 100%; background: var(--card); padding: 1.5rem; border-radius: 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.08); transition: all 0.3s; border: 2px solid transparent; position: relative; overflow: hidden;">
+                <div style="font-size: 3.5rem; margin-bottom: 1rem; text-align: center;">⚠️</div>
+                <h3 style="margin: 0 0 0.8rem 0; color: #b19cd9; font-size: 1.3rem;">Опасности</h3>
+                <p style="margin: 0; color: var(--text); opacity: 0.8; font-size: 0.95rem; flex-grow: 1; line-height: 1.5;">Узнай об основных угрозах и как их избежать</p>
+                <div style="margin-top: 1rem; padding-top: 1rem; border-top: 2px solid #b19cd9; text-align: center; color: #b19cd9; font-weight: bold;">Читать →</div>
+            </div>
+        </a>
+
+        <!-- Card 5 -->
+        <a href="game.html" style="text-decoration: none; cursor: pointer;">
+            <div class="feature-card" style="display: flex; flex-direction: column; height: 100%; background: var(--card); padding: 1.5rem; border-radius: 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.08); transition: all 0.3s; border: 2px solid transparent; position: relative; overflow: hidden;">
+                <div style="font-size: 3.5rem; margin-bottom: 1rem; text-align: center;">🎮</div>
+                <h3 style="margin: 0 0 0.8rem 0; color: #ffd93d; font-size: 1.3rem;">Игры</h3>
+                <p style="margin: 0; color: var(--text); opacity: 0.8; font-size: 0.95rem; flex-grow: 1; line-height: 1.5;">2 интерактивные игры для веселого обучения</p>
+                <div style="margin-top: 1rem; padding-top: 1rem; border-top: 2px solid #ffd93d; text-align: center; color: #ffd93d; font-weight: bold;">Играть →</div>
+            </div>
+        </a>
+
+        <!-- Card 6 -->
+        <a href="dashboard.html" style="text-decoration: none; cursor: pointer;">
+            <div class="feature-card" style="display: flex; flex-direction: column; height: 100%; background: var(--card); padding: 1.5rem; border-radius: 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.08); transition: all 0.3s; border: 2px solid transparent; position: relative; overflow: hidden;">
+                <div style="font-size: 3.5rem; margin-bottom: 1rem; text-align: center;">📊</div>
+                <h3 style="margin: 0 0 0.8rem 0; color: #4ecdc4; font-size: 1.3rem;">Прогресс</h3>
+                <p style="margin: 0; color: var(--text); opacity: 0.8; font-size: 0.95rem; flex-grow: 1; line-height: 1.5;">Смотри график своих результатов и успехов</p>
+                <div style="margin-top: 1rem; padding-top: 1rem; border-top: 2px solid #4ecdc4; text-align: center; color: #4ecdc4; font-weight: bold;">Просмотреть →</div>
+            </div>
+        </a>
+    </div>
+
+    <!-- Call to Action -->
+    <div style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); padding: 3rem 2rem; border-radius: 20px; text-align: center; color: white; margin-bottom: 2rem; box-shadow: 0 15px 40px rgba(0,0,0,0.2);">
+        <h2 style="margin: 0 0 1rem 0; font-size: 1.8rem;">🌟 Начни защищать себя прямо сейчас!</h2>
+        <p style="margin: 0 0 1.5rem 0; opacity: 0.9; font-size: 1.05rem;">Выбери одну из функций выше и начни обучение</p>
+        <button onclick="location.href='share.html'" style="padding: 14px 32px; background: linear-gradient(135deg, #ff6b9d, #ffd93d); color: white; border: none; border-radius: 25px; font-weight: bold; font-size: 16px; cursor: pointer; box-shadow: 0 6px 20px rgba(255, 107, 157, 0.3); transition: all 0.3s;">
+            📱 Поделиться с друзьями
+        </button>
+    </div>
+
+    <!-- Add styles for animations and interactions -->
+    <style>
+        .feature-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            border-color: currentColor;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .feature-card {
+            animation: slideInUp 0.6s ease-out forwards;
+        }
+
+        .feature-card:nth-child(1) { animation-delay: 0.1s; }
+        .feature-card:nth-child(2) { animation-delay: 0.2s; }
+        .feature-card:nth-child(3) { animation-delay: 0.3s; }
+        .feature-card:nth-child(4) { animation-delay: 0.4s; }
+        .feature-card:nth-child(5) { animation-delay: 0.5s; }
+        .feature-card:nth-child(6) { animation-delay: 0.6s; }
+    </style>
+</div>
+
+<script>
+    const tips = [
+        "🔐 Никогда не делись своим паролем даже с близкими друзьями!",
+        "🚨 Если что-то кажется странным в интернете - скажи взрослому!",
+        "👤 Не выкладывай личную информацию (адрес, номер, ФИ) в интернет!",
+        "🎣 Подозрительные письма и сообщения - скорее всего фишинг, не нажимай на ссылки!",
+        "📱 Проверяй, кого ты добавляешь в друзья - это может быть мошенник!",
+        "🛡️ Сильный пароль должен быть: длинный, с буквами, цифрами и символами!",
+        "⏰ Не проводи слишком много времени в интернете - сделай перерыв!",
+        "🔔 Будь осторожнее с объявлениями в интернете - они могут быть ложными!"
+    ];
+
+    let currentTipIndex = 0;
+
+    function showTip(index) {
+        document.getElementById('tipOfDay').textContent = tips[index];
+        currentTipIndex = index;
+    }
+
+    function showNextTip() {
+        currentTipIndex = (currentTipIndex + 1) % tips.length;
+        showTip(currentTipIndex);
+    }
+
+    // Show random tip on load
+    window.addEventListener('load', () => {
+        const randomIndex = Math.floor(Math.random() * tips.length);
+        showTip(randomIndex);
+    });
+</script>
+
+</body>
+</html>

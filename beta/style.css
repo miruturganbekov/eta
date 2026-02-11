@@ -1,0 +1,430 @@
+:root {
+    --bg: #e8f4f8;
+    --card: #ffffff;
+    --text: #2d3436;
+    --primary: #ff6b9d;
+    --secondary: #ffd93d;
+    --accent: #6bcf7f;
+    --accent2: #4ecdc4;
+}
+
+body.dark {
+    --bg: #1e1e2f;
+    --card: #2c2c3c;
+    --text: #ffffff;
+    --primary: #ff6b9d;
+    --secondary: #ffd93d;
+}
+
+body.hacker {
+    --bg: #0a0e27;
+    --card: #1a1a2e;
+    --text: #00ff00;
+    --primary: #00ff00;
+    --secondary: #00ff88;
+}
+
+body.fun {
+    --bg: #fff5e6;
+    --card: #ffe8cc;
+    --text: #ff6b6b;
+    --primary: #ff6b6b;
+    --secondary: #ffd93d;
+}
+
+body {
+    margin: 0;
+    font-family: 'Comic Sans MS', 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: 0.4s;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+h1 {
+    font-size: 48px;
+    color: var(--primary);
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: 32px;
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+p {
+    font-size: 18px;
+}
+
+body.hacker {
+    font-family: 'Courier New', monospace;
+    text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+}
+
+body.hacker .card,
+body.hacker button {
+    border: 2px solid var(--primary);
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
+}
+
+body.fun h1,
+body.fun h2 {
+    animation: bounce 0.6s ease-in-out infinite;
+}
+
+header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, var(--accent) 100%);
+    padding: 20px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: 0.4s;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    position: relative;
+}
+
+nav a {
+    color: white;
+    margin: 0 15px;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    display: inline-block;
+    padding: 8px 15px;
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background: rgba(255,255,255,0.2);
+    transform: scale(1.1);
+}
+
+#themeBtn {
+    padding: 12px 25px;
+    border: 3px solid white;
+    background: rgba(255,255,255,0.15);
+    color: white;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#themeBtn:hover {
+    background: rgba(255,255,255,0.3);
+    transform: scale(1.08);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+#themeMenu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: white;
+    border: 3px solid var(--primary);
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+    z-index: 1001;
+    min-width: 260px;
+    overflow: hidden;
+    margin-top: 8px;
+    animation: slideDown 0.25s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+body.dark #themeMenu {
+    background: #2c2c3c;
+    color: white;
+    border-color: var(--primary);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+}
+
+body.dark #themeMenu > div:first-child {
+    color: #888;
+    border-bottom-color: #3c3c4c !important;
+    background: #252535;
+}
+
+body.fun #themeMenu {
+    background: #ffe8cc;
+    border-color: var(--primary);
+    border: 4px dashed var(--primary);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+}
+
+body.fun #themeMenu > div:first-child {
+    color: #ff6b9d;
+    border-bottom: 2px dashed var(--primary) !important;
+}
+
+body.hacker #themeMenu {
+    background: #1a1a2e;
+    border-color: #00ff00;
+    border: 3px solid #00ff00;
+    box-shadow: 0 0 30px rgba(0, 255, 0, 0.4);
+}
+
+body.hacker #themeMenu > div:first-child {
+    color: #00ff66;
+    border-bottom-color: #00ff66 !important;
+    background: #0f0f1e;
+}
+
+.theme-option {
+    padding: 16px 22px;
+    cursor: pointer;
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+    font-size: 16px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    border-bottom: 2px solid #e8e8e8;
+    font-family: 'Comic Sans MS', 'Segoe UI', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-sizing: border-box;
+}
+
+body.dark .theme-option {
+    border-bottom-color: #3c3c4c;
+    color: #e0e0e0;
+}
+
+body.hacker .theme-option {
+    border-bottom-color: #00ff66;
+    color: #00ff66;
+}
+
+.theme-option:last-child {
+    border-bottom: none;
+}
+
+.theme-option:hover {
+    background: var(--primary);
+    color: white;
+    transform: translateX(6px);
+    padding-left: 28px;
+}
+
+body.hacker .theme-option:hover {
+    background: rgba(0, 255, 0, 0.15);
+    color: #00ff00;
+    box-shadow: inset 0 0 10px rgba(0, 255, 0, 0.2);
+}
+
+body.fun .theme-option {
+    color: var(--text);
+    border-bottom: 2px dashed var(--primary);
+}
+
+body.fun .theme-option:hover {
+    background: rgba(255, 107, 157, 0.12);
+    transform: translateX(8px) rotate(0.3deg);
+    padding-left: 30px;
+}
+
+.theme-option.active {
+    background: linear-gradient(90deg, var(--primary), rgba(255,255,255,0.1));
+    color: white;
+    font-weight: 700;
+    position: relative;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.theme-option.active::before {
+    content: '✓';
+    position: absolute;
+    left: 10px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+body.fun .theme-option.active {
+    background: linear-gradient(90deg, var(--secondary), rgba(255,217,61,0.2));
+    color: white;
+}
+
+body.dark .theme-option.active {
+    background: linear-gradient(90deg, var(--primary), rgba(107,99,255,0.2));
+    color: #00ffcc;
+}
+
+body.hacker .theme-option.active {
+    background: linear-gradient(90deg, rgba(0, 255, 0, 0.3), rgba(0, 255, 0, 0.1));
+    color: #00ff00;
+    box-shadow: 0 0 15px rgba(0, 255, 0, 0.3);
+}
+
+.container {
+    padding: 50px 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.card {
+    background: var(--card);
+    padding: 30px;
+    margin: 25px 0;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    animation: fadeIn 0.7s ease-in;
+    transition: 0.3s;
+    border: 3px solid var(--secondary);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+button {
+    padding: 18px 35px;
+    border: none;
+    background: linear-gradient(135deg, var(--primary), var(--accent2));
+    color: white;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 18px;
+    font-weight: bold;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    border: 3px solid white;
+}
+
+button:not(.theme-option):hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+}
+
+button:not(.theme-option):active {
+    transform: scale(0.98);
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+@keyframes wiggle {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(2deg); }
+    75% { transform: rotate(-2deg); }
+}
+
+@keyframes glow {
+    0%, 100% { text-shadow: 0 0 10px rgba(0, 255, 0, 0.5); }
+    50% { text-shadow: 0 0 30px rgba(0, 255, 0, 1); }
+}
+
+body.hacker h1,
+body.hacker h2 {
+    animation: glow 2s ease-in-out infinite;
+}
+
+body.fun h1,
+body.fun h2 {
+    animation: bounce 0.6s ease-in-out infinite;
+}
+
+h1 {
+    animation: wiggle 3s ease-in-out infinite;
+}
+
+input[type="password"],
+input[type="text"],
+textarea {
+    width: 100%;
+    padding: 15px;
+    font-size: 18px;
+    border: 3px solid var(--secondary);
+    border-radius: 20px;
+    box-sizing: border-box;
+    margin: 15px 0;
+    transition: 0.3s;
+}
+
+input[type="password"]:focus,
+input[type="text"]:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 15px rgba(255, 107, 157, 0.3);
+    transform: scale(1.02);
+}
+
+label {
+    font-size: 18px;
+    font-weight: bold;
+    display: block;
+    margin: 15px 0 8px 0;
+}
+
+ul, ol {
+    font-size: 18px;
+}
+
+li {
+    margin: 12px 0;
+    line-height: 1.8;
+}
+
+body.hacker {
+    font-family: 'Courier New', monospace;
+    text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+}
+
+body.hacker .card {
+    border: 3px solid var(--primary);
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
+}
+
+body.hacker button {
+    border: 3px solid var(--primary);
+    box-shadow: 0 0 15px rgba(0, 255, 0, 0.5);
+}
+
+body.hacker header {
+    border-bottom: 4px solid var(--primary);
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
+}
+
+body.fun .card {
+    border: 4px dashed var(--primary);
+    transform: rotate(0.5deg);
+}
+
+body.fun .card:hover {
+    transform: rotate(-0.5deg) scale(1.02);
+}
+
+

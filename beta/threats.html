@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ff6b9d">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SafetyKids">
+    <link rel="manifest" href="js/manifest.json">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%23ff6b9d' width='192' height='192'/><text x='50%' y='50%' font-size='80' text-anchor='middle' dominant-baseline='middle'>🛡️</text></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%23ff6b9d' width='192' height='192'/><text x='50%' y='50%' font-size='80' text-anchor='middle' dominant-baseline='middle'>🛡️</text></svg>">
+    <title>Опасности - Интернет Безопасность</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="js/app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('service-worker.js');
+        }
+    </script>
+</head>
+<body>
+
+<header>
+    <nav>
+        <a href="index.html">Главная</a>
+        <a href="quiz.html">Викторина</a>
+        <a href="password.html">Пароли</a>
+        <a href="tips.html">Советы</a>
+        <a href="threats.html">Опасности</a>
+        <a href="game.html">Игра</a>
+        <a href="dashboard.html">Мой прогресс</a>
+        <a href="share.html">📱 Поделиться</a>
+    </nav>
+    <div style="position: relative;">
+        <button id="themeBtn" onclick="toggleThemeMenu()">🎨 <span>Тема</span></button>
+        <div id="themeMenu" style="display: none;">
+            <div style="padding: 12px 22px; font-weight: bold; color: #999; font-size: 14px; border-bottom: 2px solid #e8e8e8; text-transform: uppercase;">Выбери тему:</div>
+            <button class="theme-option" data-theme="light" onclick="setTheme('light')">☀️ <span>Светлая тема</span></button>
+            <button class="theme-option" data-theme="dark" onclick="setTheme('dark')">🌙 <span>Тёмная тема</span></button>
+            <button class="theme-option" data-theme="hacker" onclick="setTheme('hacker')">💻 <span>Хакерская тема</span></button>
+            <button class="theme-option" data-theme="fun" onclick="setTheme('fun')">🎉 <span>Весёлая тема</span></button>
+        </div>
+    </div>
+</header>
+
+<div class="container">
+    <h1>⚠️ Опасности в Интернете</h1>
+    <p style="text-align: center; font-size: 16px; color: #666; margin-bottom: 30px;">Узнай о различных онлайн-угрозах и научись их избегать</p>
+    
+    <div class="card">
+        <h2>🎣 1. Фишинг (Phishing)</h2>
+        <p><strong>Что это?</strong> Мошенники создают поддельные сайты или отправляют сообщения, притворяясь компанией, которой ты доверяешь, чтобы украсть твой пароль.</p>
+        <p><strong>🔴 Опасность:</strong> Потеря доступа к аккаунту, кража личной информации</p>
+        <p><strong>✅ Как защитить себя:</strong></p>
+        <ul style="font-size: 14px;">
+            <li>• Проверяй адрес сайта перед вводом пароля</li>
+            <li>• Не нажимай на ссылки из подозрительных писем</li>
+            <li>• Проверь, есть ли замочек 🔒 перед URL</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>📧 2. Спам и Нежелательные Сообщения</h2>
+        <p><strong>Что это?</strong> Ненужные сообщения, реклама, цепные письма или предложения, которые приходят тебе в почту или в чат.</p>
+        <p><strong>🔴 Опасность:</strong> Вирусы, мошенничество, потеря времени</p>
+        <p><strong>✅ Как защитить себя:</strong></p>
+        <ul style="font-size: 14px;">
+            <li>• Не отвечай на спам</li>
+            <li>• Используй фильтр нежелательных сообщений</li>
+            <li>• Никогда не скачивай вложения от неизвестных отправителей</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>👤 3. Кибербуллинг (Cyberbullying)</h2>
+        <p><strong>Что это?</strong> Когда кто-то оскорбляет, угрожает или издевается над тобой в интернете. Это может быть по социальным сетям, в чатах или в комментариях.</p>
+        <p><strong>🔴 Опасность:</strong> Стрессс, тревога, снижение самооценки</p>
+        <p><strong>✅ Как защитить себя:</strong></p>
+        <ul style="font-size: 14px;">
+            <li>• Блокируй агрессивных пользователей</li>
+            <li>• Не отвечай на оскорбления</li>
+            <li>• Сохранять доказательства и расскажи взрослому</li>
+            <li>• Помни: это не твоя вина!</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>🦠 4. Вирусы и Вредоносное ПО</h2>
+        <p><strong>Что это?</strong> Программы, которые повреждают твой компьютер, кражу информацию или замедляют его работу.</p>
+        <p><strong>🔴 Опасность:</strong> Потеря данных, кража информации, повреждение устройства</p>
+        <p><strong>✅ Как защитить себя:</strong></p>
+        <ul style="font-size: 14px;">
+            <li>• Не скачивай файлы с неизвестных сайтов</li>
+            <li>• Установи антивирус и проверяй его регулярно</li>
+            <li>• Обновляй операционную систему</li>
+            <li>• Не открывай вложения в письмах от незнакомцев</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>👺 5. Онлайн-Хищники (Online Predators)</h2>
+        <p><strong>Что это?</strong> Взрослые, которые притворяются детьми или подростками, чтобы завоевать твоё доверие и причинить вред.</p>
+        <p><strong>🔴 Опасность:</strong> Физический вред, психологический вред, шантаж</p>
+        <p><strong>✅ Как защитить себя:</strong></p>
+        <ul style="font-size: 14px;">
+            <li>• Никогда не соглашайся встретиться с кем-то из интернета</li>
+            <li>• Не делись личной информацией с незнакомцами</li>
+            <li>• Если кто-то просит интимные фотографии - ДА НЕЛЬЗЯ! Скажи об этом взрослому</li>
+            <li>• Сообщи об подозрительном поведении модератору или родителям</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>💰 6. Онлайн-Скамы и Покупки</h2>
+        <p><strong>Что это?</strong> Обман для того, чтобы заставить тебя потратить деньги на что-то, чего нет или не получить обещанное.</p>
+        <p><strong>🔴 Опасность:</strong> Потеря денег, кража информации кредитной карты</p>
+        <p><strong>✅ Как защитить себя:</strong></p>
+        <ul style="font-size: 14px;">
+            <li>• Не покупай в неизвестных интернет-магазинах</li>
+            <li>• Никогда не делись данными кредитной карты если тебе меньше 18</li>
+            <li>• Попроси помощь у родителей перед покупкой</li>
+            <li>• Если что-то стоит подозрительно дёшево - это обман</li>
+        </ul>
+    </div>
+
+    <div class="card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white;">
+        <h2>🆘 Если Что-то Случилось:</h2>
+        <ul style="font-size: 15px; line-height: 2;">
+            <li>✅ Не паникуй! Это не твоя вина</li>
+            <li>✅ Немедленно расскажи родителю, учителю или доверенному взрослому</li>
+            <li>✅ Сохрани доказательства (скриншоты, сообщения)</li>
+            <li>✅ Заблокируй человека</li>
+            <li>✅ Сообщи о проблеме модератору платформы</li>
+        </ul>
+        <p style="margin-top: 20px; text-align: center; font-weight: bold;">Помни: взрослые готовы помочь! Не стесняйся просить помощь! 🤝</p>
+    </div>
+</div>
+
+</body>
+</html>

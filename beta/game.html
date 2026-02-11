@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ff6b9d">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SafetyKids">
+    <link rel="manifest" href="js/manifest.json">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%23ff6b9d' width='192' height='192'/><text x='50%' y='50%' font-size='80' text-anchor='middle' dominant-baseline='middle'>🛡️</text></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%23ff6b9d' width='192' height='192'/><text x='50%' y='50%' font-size='80' text-anchor='middle' dominant-baseline='middle'>🛡️</text></svg>">
+    <title>Мини Игра - Интернет Безопасность</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="js/app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('service-worker.js');
+        }
+    </script>
+    <style>
+        .game-container {
+            display: none;
+            text-align: center;
+        }
+
+        .game-container.active {
+            display: block;
+        }
+
+        .game-card {
+            background: var(--card);
+            padding: 30px;
+            margin: 20px auto;
+            border-radius: 25px;
+            border: 3px solid var(--secondary);
+            max-width: 600px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+        }
+
+        .threat-item {
+            background: linear-gradient(135deg, #fff5e6 0%, #ffe8cc 100%);
+            padding: 20px;
+            margin: 15px auto;
+            border-radius: 20px;
+            border: 3px solid #ff6b9d;
+            max-width: 500px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: left;
+        }
+
+        .threat-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .threat-item.correct {
+            background: linear-gradient(135deg, #90EE90 0%, #98FB98 100%);
+            border-color: #6bcf7f;
+            animation: pulse 0.5s;
+        }
+
+        .threat-item.incorrect {
+            background: linear-gradient(135deg, #FFB6C6 0%, #FF69B4 100%);
+            border-color: #ff6b9d;
+            animation: shake 0.5s;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .score {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 20px 0;
+        }
+
+        .game-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .game-button {
+            padding: 15px 30px;
+            font-size: 16px;
+            border-radius: 20px;
+            border: 3px solid white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .game-button.threat {
+            background: linear-gradient(135deg, #ff6b6b, #ff8787);
+            color: white;
+        }
+
+        .game-button.safe {
+            background: linear-gradient(135deg, #6bcf7f, #81c784);
+            color: white;
+        }
+
+        .game-button.threat:hover,
+        .game-button.safe:hover {
+            transform: scale(1.1);
+        }
+
+        .feedback {
+            font-size: 20px;
+            font-weight: bold;
+            margin: 20px 0;
+            height: 30px;
+        }
+
+        .game-selector {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            max-width: 500px;
+            margin: 30px auto;
+        }
+
+        .game-selection-btn {
+            padding: 20px;
+            font-size: 18px;
+            border-radius: 20px;
+            border: 3px solid var(--primary);
+            background: var(--card);
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        .game-selection-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            width: 0%;
+            transition: 0.3s;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <nav>
+        <a href="index.html">Главная</a>
+        <a href="quiz.html">Викторина</a>
+        <a href="password.html">Пароли</a>
+        <a href="tips.html">Советы</a>
+        <a href="threats.html">Опасности</a>
+        <a href="game.html">Игра</a>
+        <a href="dashboard.html">Мой прогресс</a>
+        <a href="share.html">📱 Поделиться</a>
+    </nav>
+    <div style="position: relative;">
+        <button id="themeBtn" onclick="toggleThemeMenu()">🎨 <span>Тема</span></button>
+        <div id="themeMenu" style="display: none;">
+            <div style="padding: 12px 22px; font-weight: bold; color: #999; font-size: 14px; border-bottom: 2px solid #e8e8e8; text-transform: uppercase;">Выбери тему:</div>
+            <button class="theme-option" data-theme="light" onclick="setTheme('light')">☀️ <span>Светлая тема</span></button>
+            <button class="theme-option" data-theme="dark" onclick="setTheme('dark')">🌙 <span>Тёмная тема</span></button>
+            <button class="theme-option" data-theme="hacker" onclick="setTheme('hacker')">💻 <span>Хакерская тема</span></button>
+            <button class="theme-option" data-theme="fun" onclick="setTheme('fun')">🎉 <span>Весёлая тема</span></button>
+        </div>
+    </div>
+</header>
+
+<div class="container">
+    <h1>🎮 Мини Игры - Проверь Свои Навыки!</h1>
+    <p style="text-align: center; color: #666; margin-bottom: 30px;">Выбери игру и проверь, как хорошо ты разбираешься в интернет безопасности!</p>
+
+    <!-- Выбор игры -->
+    <div id="gameSelector" class="game-container active">
+        <div class="game-card">
+            <h2>🕹️ Выбери Игру</h2>
+            <div class="game-selector">
+                <button class="game-selection-btn" onclick="startGame('phishing')">
+                    🎣 Ловушка<br><small>Найди фишинг</small>
+                </button>
+                <button class="game-selection-btn" onclick="startGame('threats')">
+                    ⚠️ Найди Угрозу<br><small>Опознай опасность</small>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ИГРА 1: Фишинг -->
+    <div id="phishingGame" class="game-container">
+        <div class="game-card">
+            <h2>🎣 Ловушка - Найди Фишинг!</h2>
+            <p>Определи, какая ссылка/письмо это фишинг (опасно) 🚨</p>
+            <div class="score">Очки: <span id="phishingScore">0</span>/5</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="phishingProgress"></div>
+            </div>
+            <div id="phishingQuestion" class="game-card"></div>
+            <div class="feedback" id="phishingFeedback"></div>
+            <div class="game-buttons">
+                <button class="game-button threat" onclick="answerPhishing(true)">🚨 ФИШИНГ!</button>
+                <button class="game-button safe" onclick="answerPhishing(false)">✅ БЕЗОПАСНО</button>
+            </div>
+            <button onclick="backToMenu()" style="margin-top: 20px;">← Назад</button>
+        </div>
+    </div>
+
+    <!-- ИГРА 2: Найди Угрозу -->
+    <div id="threatsGame" class="game-container">
+        <div class="game-card">
+            <h2>⚠️ Найди Угрозу!</h2>
+            <p>Кликни на опасное поведение/сообщение 👆</p>
+            <div class="score">Очки: <span id="threatsScore">0</span>/5</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="threatsProgress"></div>
+            </div>
+            <div id="threatsQuestion"></div>
+            <div class="feedback" id="threatsFeedback"></div>
+            <button onclick="backToMenu()" style="margin-top: 20px;">← Назад</button>
+        </div>
+    </div>
+</div>
+
+<script>
+const phishingQuestions = [
+    { text: "Письмо от 'PayPal': Подтвердите пароль, кликнув сюда: paypa1.com/confirm", isFishing: true },
+    { text: "Сообщение от друга: Привет! Как дела?", isFishing: false },
+    { text: "Email от 'Google': Unusual activity. Verify account: g00gle-security.net", isFishing: true },
+    { text: "SMS от родителя: Когда придёшь домой?", isFishing: false },
+    { text: "Письмо от 'Вконтакте': СРОЧНО! Восстановите аккаунт: vk-verify.ru/login", isFishing: true }
+];
+
+const threatQuestions = [
+    {
+        scenario: ["Кто-то в интернете просит тебя встретиться", "Ты не знаешь этого человека вживую"],
+        correct: 0,
+        options: ["Встретиться", "Отказать и рассказать родителю"]
+    },
+    {
+        scenario: ["Человек предлагает: 'Дам тебе 100 дней в игре за пароль'"],
+        correct: 1,
+        options: ["Согласиться", "Отказать - это мошенничество!"]
+    },
+    {
+        scenario: ["Ты случайно открыл странный сайт"],
+        correct: 1,
+        options: ["Заполнить парольем", "Быстро закрыть и сказать родителю"]
+    },
+    {
+        scenario: ["Друг просит тебя дать ему пароль от инстаграма"],
+        correct: 1,
+        options: ["Дать пароль", "Отказать - никому не делись паролями!"]
+    },
+    {
+        scenario: ["На улице человек просит рассказать о себе, вашей школе"],
+        correct: 1,
+        options: ["Рассказать всё", "Вежливо отказать и уйти"]
+    }
+];
+
+let currentPhishingQuestion = 0;
+let currentThreatsQuestion = 0;
+let phishingScore = 0;
+let threatsScore = 0;
+
+function startGame(game) {
+    document.getElementById('gameSelector').classList.remove('active');
+    if(game === 'phishing') {
+        document.getElementById('phishingGame').classList.add('active');
+        currentPhishingQuestion = 0;
+        phishingScore = 0;
+        loadPhishingQuestion();
+    } else if(game === 'threats') {
+        document.getElementById('threatsGame').classList.add('active');
+        currentThreatsQuestion = 0;
+        threatsScore = 0;
+        loadThreatsQuestion();
+    }
+}
+
+function backToMenu() {
+    document.getElementById('phishingGame').classList.remove('active');
+    document.getElementById('threatsGame').classList.remove('active');
+    document.getElementById('gameSelector').classList.add('active');
+}
+
+function loadPhishingQuestion() {
+    const q = phishingQuestions[currentPhishingQuestion];
+    document.getElementById('phishingQuestion').innerHTML = 
+        `<p style="font-size: 18px; background: #f0f0f0; padding: 20px; border-radius: 15px; border-left: 5px solid var(--primary);">"${q.text}"</p>`;
+    document.getElementById('phishingFeedback').innerHTML = '';
+    updatePhishingProgress();
+}
+
+function answerPhishing(isPhishing) {
+    const q = phishingQuestions[currentPhishingQuestion];
+    const correct = isPhishing === q.isFishing;
+    
+    if(correct) {
+        phishingScore++;
+        document.getElementById('phishingFeedback').innerHTML = '✅ Правильно!';
+        document.getElementById('phishingFeedback').style.color = '#6bcf7f';
+    } else {
+        document.getElementById('phishingFeedback').innerHTML = `❌ Неправильно! Это ${q.isFishing ? 'ФИШИНГ' : 'БЕЗОПАСНО'}`;
+        document.getElementById('phishingFeedback').style.color = '#ff6b6b';
+    }
+    
+    document.getElementById('phishingScore').textContent = phishingScore;
+    
+    setTimeout(() => {
+        currentPhishingQuestion++;
+        if(currentPhishingQuestion < phishingQuestions.length) {
+            loadPhishingQuestion();
+        } else {
+            endPhishingGame();
+        }
+    }, 1500);
+}
+
+function updatePhishingProgress() {
+    const progress = ((currentPhishingQuestion + 1) / phishingQuestions.length) * 100;
+    document.getElementById('phishingProgress').style.width = progress + '%';
+}
+
+function endPhishingGame() {
+    document.getElementById('phishingQuestion').innerHTML = 
+        `<div style="font-size: 24px; font-weight: bold; color: var(--primary);">
+            🎉 Игра Завершена!<br><br>
+            Твой результат: ${phishingScore} из ${phishingQuestions.length}<br><br>
+            ${phishingScore === phishingQuestions.length ? '🏆 Идеально!' : phishingScore >= 3 ? '👍 Хорошо!' : '📚 Нужно больше учиться'}
+        </div>`;
+}
+
+function loadThreatsQuestion() {
+    const q = threatQuestions[currentThreatsQuestion];
+    let html = '';
+    for(let i = 0; i < q.options.length; i++) {
+        const isCorrect = i === q.correct;
+        html += `<div class="threat-item" onclick="answerThreats(${i}, ${isCorrect})">
+            ${q.options[i]}
+        </div>`;
+    }
+    
+    document.getElementById('threatsQuestion').innerHTML = 
+        `<div style="text-align: left; margin-bottom: 20px; font-size: 18px; line-height: 1.8;">
+            ${q.scenario.map(s => `<p style="background: #f0f0f0; padding: 12px; border-radius: 10px; margin: 8px 0;">💭 ${s}</p>`).join('')}
+        </div>
+        <div style="color: var(--text); font-weight: bold; margin-bottom: 15px;">Что делать?</div>
+        ${html}`;
+    
+    document.getElementById('threatsFeedback').innerHTML = '';
+}
+
+function answerThreats(selected, isCorrect) {
+    if(isCorrect) {
+        threatsScore++;
+        document.getElementById('threatsFeedback').innerHTML = '✅ Правильно!';
+        document.getElementById('threatsFeedback').style.color = '#6bcf7f';
+    } else {
+        document.getElementById('threatsFeedback').innerHTML = '❌ Неправильно!';
+        document.getElementById('threatsFeedback').style.color = '#ff6b6b';
+    }
+    
+    document.getElementById('threatsScore').textContent = threatsScore;
+    updateThreatsProgress();
+    
+    setTimeout(() => {
+        currentThreatsQuestion++;
+        if(currentThreatsQuestion < threatQuestions.length) {
+            loadThreatsQuestion();
+        } else {
+            endThreatsGame();
+        }
+    }, 1500);
+}
+
+function updateThreatsProgress() {
+    const progress = ((currentThreatsQuestion + 1) / threatQuestions.length) * 100;
+    document.getElementById('threatsProgress').style.width = progress + '%';
+}
+
+function endThreatsGame() {
+    document.getElementById('threatsQuestion').innerHTML = 
+        `<div style="font-size: 24px; font-weight: bold; color: var(--primary);">
+            🎉 Игра Завершена!<br><br>
+            Твой результат: ${threatsScore} из ${threatQuestions.length}<br><br>
+            ${threatsScore === threatQuestions.length ? '🏆 Идеально!' : threatsScore >= 3 ? '👍 Хорошо!' : '📚 Нужно больше учиться'}
+        </div>`;
+}
+</script>
+
+</body>
+</html>

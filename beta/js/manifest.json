@@ -1,0 +1,19 @@
+{
+  "name": "Интернет Безопасность для Детей",
+  "short_name": "SafetyKids",
+  "description": "Интерактивное приложение для обучения детей интернет безопасности",
+  "start_url": "/beta/index.html",
+  "scope": "/beta/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#e8f4f8",
+  "theme_color": "#ff6b9d",
+  "categories": ["education"],
+  "screenshots": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%23ff6b9d' width='192' height='192'/><text x='50%' y='50%' font-size='48' fill='white' text-anchor='middle' dominant-baseline='middle'>🛡️</text></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ff6b9d">
+    <meta name="description" content="Поделиться приложением Интернет Безопасность для Детей">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="js/manifest.json">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='75'>🛡️</text></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><rect fill='%23ff6b9d' width='180' height='180'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='120'>🛡️</text></svg>">
+    <link rel="stylesheet" href="style.css">
+    <title>Поделиться - SafetyKids</title>
+    <style>
+        .share-container {
+            max-width: 600px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: var(--card);
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .qr-code-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            border: 3px dashed var(--primary);
+        }
+
+        .qr-code-section h2 {
+            color: var(--primary);
+            margin-top: 0;
+        }
+
+        #qrCanvas {
+            max-width: 300px;
+            width: 100%;
+            height: auto;
+            margin: 1rem 0;
+            border: 2px solid var(--primary);
+            border-radius: 10px;
+        }
+
+        .instructions {
+            text-align: left;
+            background: var(--bg);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+        }
+
+        .instructions h3 {
+            color: var(--primary);
+            margin-top: 0;
+        }
+
+        .instructions ol {
+            padding-left: 1.5rem;
+        }
+
+        .instructions li {
+            margin: 0.8rem 0;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .copy-section {
+            background: var(--bg);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+        }
+
+        .url-input {
+            width: 100%;
+            padding: 12px;
+            margin: 1rem 0;
+            border: 2px solid var(--primary);
+            border-radius: 10px;
+            font-size: 14px;
+            font-family: monospace;
+            background: white;
+            color: var(--text);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn-copy, .btn-download {
+            flex: 1;
+            min-width: 150px;
+            padding: 12px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .btn-copy {
+            background: var(--primary);
+            color: white;
+            border: 2px solid var(--primary);
+        }
+
+        .btn-copy:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(255, 107, 157, 0.3);
+        }
+
+        .btn-download {
+            background: var(--accent);
+            color: white;
+            border: 2px solid var(--accent);
+        }
+
+        .btn-download:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(78, 205, 196, 0.3);
+        }
+
+        .method-section {
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: var(--bg);
+            border-radius: 15px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .method-section h3 {
+            margin-top: 0;
+            color: var(--primary);
+        }
+
+        .success-message {
+            background: #4ecdc4;
+            color: white;
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            display: none;
+            animation: slideDown 0.3s ease;
+        }
+
+        .device-icons {
+            font-size: 3rem;
+            margin: 1rem 0;
+        }
+
+        body.dark .url-input,
+        body.dark .qr-code-section {
+            background: #2a2a3a;
+            color: #fff;
+        }
+
+        body.hacker .share-container {
+            border: 3px solid #00ff00;
+            box-shadow: 0 0 20px #00ff00;
+        }
+
+        body.hacker .qr-code-section {
+            border-color: #00ff00;
+            background: #1a1a2e;
+        }
+
+        body.fun .share-container {
+            border: 4px dashed #ff6b9d;
+            animation: wiggle 2s infinite;
+        }
+    </style>
+</head>
+<body>
+    <header style="text-align: center; padding: 1rem;">
+        <h1>📱 Поделиться приложением</h1>
+        <p style="margin: 0; color: var(--text); opacity: 0.8;">Пригласите друзей установить SafetyKids</p>
+    </header>
+
+    <nav style="display: flex; justify-content: center; gap: 1rem; margin: 1rem; flex-wrap: wrap;">
+        <a href="index.html" style="padding: 8px 16px; background: var(--primary); color: white; text-decoration: none; border-radius: 8px; font-weight: bold;">🏠 Главная</a>
+        <button onclick="toggleThemeMenu()" style="padding: 8px 16px; background: var(--primary); color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold;">🎨 Тема</button>
+        <div id="themeMenu" style="position: absolute; top: 100px; right: 20px; background: var(--card); border: 2px solid var(--primary); border-radius: 10px; padding: 0.5rem; display: none; z-index: 100;">
+            <button class="theme-option" onclick="setTheme('light')" style="display: block; width: 100%; padding: 8px; text-align: left; border: none; background: none; cursor: pointer; margin: 4px 0;">☀️ Светлая</button>
+            <button class="theme-option" onclick="setTheme('dark')" style="display: block; width: 100%; padding: 8px; text-align: left; border: none; background: none; cursor: pointer; margin: 4px 0;">🌙 Тёмная</button>
+            <button class="theme-option" onclick="setTheme('hacker')" style="display: block; width: 100%; padding: 8px; text-align: left; border: none; background: none; cursor: pointer; margin: 4px 0;">💻 Хакер</button>
+            <button class="theme-option" onclick="setTheme('fun')" style="display: block; width: 100%; padding: 8px; text-align: left; border: none; background: none; cursor: pointer; margin: 4px 0;">🎉 Весёлая</button>
+        </div>
+    </nav>
+
+    <div class="share-container">
+        <!-- QR Code Section -->
+        <div class="qr-code-section">
+            <h2>📲 Отсканируйте QR-код</h2>
+            <p>Друзья смогут установить приложение одним касанием</p>
+            <div style="background: white; padding: 1rem; border-radius: 10px; display: inline-block;">
+                <canvas id="qrCanvas" width="300" height="300"></canvas>
+            </div>
+            <p style="margin-top: 1rem; font-size: 14px; color: #666;">Откройте камеру и наведите на QR-код</p>
+        </div>
+
+        <!-- URL Section -->
+        <div class="copy-section">
+            <h3>🔗 Или поделитесь ссылкой</h3>
+            <input type="text" id="urlInput" class="url-input" readonly>
+            <div class="button-group">
+                <button class="btn-copy" onclick="copyToClipboard()">📋 Копировать ссылку</button>
+                <button class="btn-download" onclick="downloadQR()">⬇️ Скачать QR</button>
+            </div>
+            <div id="successMessage" class="success-message">✅ Ссылка скопирована в буфер обмена!</div>
+        </div>
+
+        <!-- Methods Section -->
+        <div class="method-section">
+            <h3>💡 Способы установки</h3>
+            <div style="text-align: center; margin: 1.5rem 0;">
+                <div class="device-icons">📱 💻 ⌚</div>
+            </div>
+            <div style="text-align: left;">
+                <p><strong>На Android:</strong> Откройте ссылку → Меню (⋮) → "Установить приложение"</p>
+                <p><strong>На iPhone:</strong> Откройте ссылку → Поделиться (↗️) → "На экран приложений"</p>
+                <p><strong>На ПК:</strong> Откройте ссылку в Chrome/Edge → Меню → "Установить приложение"</p>
+            </div>
+        </div>
+
+        <!-- Deployment Info -->
+        <div class="method-section">
+            <h3>🌐 Для размещения в интернете</h3>
+            <div style="text-align: left; font-size: 14px;">
+                <p><strong>1. На хостинге (GitHub Pages, Netlify, Vercel):</strong></p>
+                <ul style="margin: 0.5rem 0; padding-left: 1.5rem;">
+                    <li>Загрузите папку <code>beta</code> на сервер</li>
+                    <li>Убедитесь, что используется HTTPS</li>
+                    <li>Поделитесь публичной ссылкой</li>
+                </ul>
+                <p><strong>2. Локально (для тестирования):</strong></p>
+                <ul style="margin: 0.5rem 0; padding-left: 1.5rem;">
+                    <li>Установите Python: <code>python -m http.server 8000</code></li>
+                    <li>Откройте: <code>http://localhost:8000</code></li>
+                    <li>QR-код автоматически обновится</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize theme
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.body.className = savedTheme;
+
+        // Theme functions
+        function setTheme(theme) {
+            document.body.className = theme;
+            localStorage.setItem('theme', theme);
+            closeThemeMenu();
+            generateQR();
+        }
+
+        function toggleThemeMenu() {
+            const menu = document.getElementById('themeMenu');
+            menu.style.display = menu.style.display === 'none' ? 'block' : 'none';
+        }
+
+        function closeThemeMenu() {
+            document.getElementById('themeMenu').style.display = 'none';
+        }
+
+        // Get the current URL or localhost
+        function getCurrentURL() {
+            const protocol = window.location.protocol;
+            const host = window.location.host;
+            const pathname = window.location.pathname.replace('share.html', 'index.html');
+            return `${protocol}//${host}${pathname}`;
+        }
+
+        // Update URL input
+        document.getElementById('urlInput').value = getCurrentURL();
+
+        // QR Code Generation using QR Fox API
+        function generateQR() {
+            const url = getCurrentURL();
+            const encodedURL = encodeURIComponent(url);
+            const qrURL = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodedURL}`;
+            
+            const canvas = document.getElementById('qrCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            const img = new Image();
+            img.crossOrigin = 'anonymous';
+            img.onload = function() {
+                ctx.fillStyle = 'white';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(img, 0, 0);
+            };
+            img.onerror = function() {
+                // Fallback: Simple text message
+                ctx.fillStyle = 'white';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = 'black';
+                ctx.font = '16px Arial';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('QR код не мог быть', canvas.width/2, canvas.height/2 - 20);
+                ctx.fillText('загружен', canvas.width/2, canvas.height/2 + 20);
+                ctx.fillText('Используйте ссылку ниже', canvas.width/2, canvas.height/2 + 60);
+            };
+            img.src = qrURL;
+        }
+
+        // Copy URL to clipboard
+        function copyToClipboard() {
+            const urlInput = document.getElementById('urlInput');
+            urlInput.select();
+            document.execCommand('copy');
+            
+            const message = document.getElementById('successMessage');
+            message.style.display = 'block';
+            setTimeout(() => {
+                message.style.display = 'none';
+            }, 3000);
+        }
+
+        // Download QR code
+        function downloadQR() {
+            const canvas = document.getElementById('qrCanvas');
+            const link = document.createElement('a');
+            link.href = canvas.toDataURL();
+            link.download = 'SafetyKids_QR_Code.png';
+            link.click();
+        }
+
+        // Generate QR on load
+        window.addEventListener('load', generateQR);
+        window.addEventListener('resize', generateQR);
+
+        // Close menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const menu = document.getElementById('themeMenu');
+            const themeBtn = event.target.closest('button[onclick*="toggleThemeMenu"]');
+            if (!themeBtn && !menu.contains(event.target)) {
+                menu.style.display = 'none';
+            }
+        });
+    </script>
+
+    <script>
+        // Register service worker
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('service-worker.js')
+                .then(reg => console.log('Service Worker registered'))
+                .catch(err => console.log('Service Worker registration failed'));
+        }
+    </script>
+</body>
+</html>
